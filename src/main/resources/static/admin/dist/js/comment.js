@@ -1,15 +1,35 @@
 $(function () {
-    $("#jqGrid").jqGrid({
-        url: '/admin/comments/list',
-        datatype: "json",
-        colModel: [
-            {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
-            {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
-            {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
-            {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
-            {label: '评论人邮箱', name: 'email', index: 'email', width: 90},
-            {label: '状态', name: 'commentStatus', index: 'commentStatus', width: 60, formatter: statusFormatter},
-            {label: '回复内容', name: 'replyBody', index: 'replyBody', width: 120},
+        // 初始化日期选择器
+        $("#startTime").datetimepicker({
+            format: 'yyyy-mm-dd hh:ii:ss',
+            autoclose: true,
+            language: 'zh-CN'
+        });
+        $("#endTime").datetimepicker({
+            format: 'yyyy-mm-dd hh:ii:ss',
+            autoclose: true,
+            language: 'zh-CN'
+        });
+
+        $("#jqGrid").jqGrid({
+            url: '/admin/comments/list',
+            datatype: "json",
+            postData: {
+                blogTitle: function() { return $("#blogTitle").val(); },
+                startTime: function() { return $("#startTime").val(); },
+                endTime: function() { return $("#endTime").val(); },
+                email: function() { return $("#email").val(); },
+                commentStatus: function() { return $("#commentStatus").val(); }
+            },
+            colModel: [
+                {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
+                {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 120},
+                {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
+                {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
+                {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
+                {label: '评论人邮箱', name: 'email', index: 'email', width: 90},
+                {label: '状态', name: 'commentStatus', index: 'commentStatus', width: 60, formatter: statusFormatter},
+                {label: '回复内容', name: 'replyBody', index: 'replyBody', width: 120},
         ],
         height: 700,
         rowNum: 10,
@@ -47,6 +67,9 @@ $(function () {
         else if (cellvalue == 1) {
             return "<button type=\"button\" class=\"btn btn-block btn-success btn-sm\" style=\"width: 80%;\">已审核</button>";
         }
+        else {
+            return "<button type=\"button\" class=\"btn btn-block btn-danger btn-sm\" style=\"width: 80%;\">未知状态</button>";
+        }
     }
 
 });
@@ -59,6 +82,13 @@ function reload() {
     $("#jqGrid").jqGrid('setGridParam', {
         page: page
     }).trigger("reloadGrid");
+}
+
+/**
+ * 搜索功能
+ */
+function search() {
+    reload();
 }
 
 /**
