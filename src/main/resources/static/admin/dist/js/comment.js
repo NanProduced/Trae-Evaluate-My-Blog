@@ -4,6 +4,7 @@ $(function () {
         datatype: "json",
         colModel: [
             {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
+            {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 120},
             {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
             {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
             {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
@@ -155,6 +156,44 @@ function reply() {
     }
     $("#replyBody").val('');
     $('#replyModal').modal('show');
+}
+
+function searchComments() {
+    var blogTitle = $("#blogTitle").val();
+    var email = $("#email").val();
+    var commentStatus = $("#commentStatus").val();
+    var startTime = $("#startTime").val();
+    var endTime = $("#endTime").val();
+    
+    $("#jqGrid").jqGrid('setGridParam', {
+        postData: {
+            blogTitle: blogTitle,
+            email: email,
+            commentStatus: commentStatus,
+            startTime: startTime,
+            endTime: endTime
+        },
+        page: 1
+    }).trigger("reloadGrid");
+}
+
+function resetSearch() {
+    $("#blogTitle").val('');
+    $("#email").val('');
+    $("#commentStatus").val('');
+    $("#startTime").val('');
+    $("#endTime").val('');
+    
+    $("#jqGrid").jqGrid('setGridParam', {
+        postData: {
+            blogTitle: '',
+            email: '',
+            commentStatus: '',
+            startTime: '',
+            endTime: ''
+        },
+        page: 1
+    }).trigger("reloadGrid");
 }
 
 //绑定modal上的保存按钮

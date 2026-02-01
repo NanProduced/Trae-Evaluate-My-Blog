@@ -2,6 +2,7 @@ package com.site.blog.my.core.service.impl;
 
 import com.site.blog.my.core.dao.BlogCommentMapper;
 import com.site.blog.my.core.entity.BlogComment;
+import com.site.blog.my.core.controller.vo.CommentVO;
 import com.site.blog.my.core.service.CommentService;
 import com.site.blog.my.core.util.PageQueryUtil;
 import com.site.blog.my.core.util.PageResult;
@@ -26,7 +27,7 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     public PageResult getCommentsPage(PageQueryUtil pageUtil) {
-        List<BlogComment> comments = blogCommentMapper.findBlogCommentList(pageUtil);
+        List<CommentVO> comments = blogCommentMapper.findCommentVOList(pageUtil);
         int total = blogCommentMapper.getTotalBlogComments(pageUtil);
         PageResult pageResult = new PageResult(comments, total, pageUtil.getLimit(), pageUtil.getPage());
         return pageResult;
