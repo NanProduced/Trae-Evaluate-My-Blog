@@ -28,8 +28,71 @@
                 <div class="card card-primary card-outline">
                     <div class="card-header">
                         <h3 class="card-title">评论管理</h3>
-                    </div> <!-- /.card-body -->
+                    </div>
                     <div class="card-body">
+                        <!-- 筛选条件 -->
+                        <div class="card card-outline card-info mb-4">
+                            <div class="card-header">
+                                <h3 class="card-title">筛选条件</h3>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <form id="searchForm" class="form-horizontal">
+                                    <div class="row">
+                                        <div class="col-md-3 col-sm-6">
+                                            <div class="form-group">
+                                                <label for="blogTitle">文章标题</label>
+                                                <input type="text" class="form-control" id="blogTitle" name="blogTitle" placeholder="请输入文章标题关键字">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 col-sm-6">
+                                            <div class="form-group">
+                                                <label for="email">评论人邮箱</label>
+                                                <input type="text" class="form-control" id="email" name="email" placeholder="请输入邮箱">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-sm-4">
+                                            <div class="form-group">
+                                                <label for="commentStatus">状态</label>
+                                                <select class="form-control" id="commentStatus" name="commentStatus">
+                                                    <option value="">全部</option>
+                                                    <option value="0">待审核</option>
+                                                    <option value="1">已审核</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-sm-4">
+                                            <div class="form-group">
+                                                <label for="startTime">开始时间</label>
+                                                <input type="date" class="form-control" id="startTime" name="startTime">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-sm-4">
+                                            <div class="form-group">
+                                                <label for="endTime">结束时间</label>
+                                                <input type="date" class="form-control" id="endTime" name="endTime">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="form-group mb-0">
+                                                <button type="button" class="btn btn-primary" onclick="searchComments()">
+                                                    <i class="fas fa-search"></i> 搜索
+                                                </button>
+                                                <button type="button" class="btn btn-default ml-2" onclick="resetSearch()">
+                                                    <i class="fas fa-undo"></i> 重置
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                         <div class="grid-btn">
                             <button class="btn btn-success" onclick="checkDoneComments()"><i
                                     class="fa fa-check"></i>&nbsp;批量审核

@@ -36,14 +36,67 @@
         </if>
     </select>
 
-    <select id="getTotalBlogComments" parameterType="Map" resultType="int">
-        select count(*) from tb_blog_comment
-        where is_deleted=0
-        <if test="blogId!=null">
-            AND blog_id = #{blogId}
+    <select id="findCommentVOList" parameterType="Map" resultType="com.site.blog.my.core.controller.vo.CommentVO">
+        select
+        bc.comment_id as commentId,
+        bc.blog_id as blogId,
+        b.blog_title as blogTitle,
+        bc.commentator,
+        bc.email,
+        bc.website_url as websiteUrl,
+        bc.comment_body as commentBody,
+        bc.comment_create_time as commentCreateTime,
+        bc.commentator_ip as commentatorIp,
+        bc.reply_body as replyBody,
+        bc.reply_create_time as replyCreateTime,
+        bc.comment_status as commentStatus,
+        bc.is_deleted as isDeleted
+        from tb_blog_comment bc
+        left join tb_blog b on bc.blog_id = b.blog_id
+        where bc.is_deleted=0
+        <if test="blogTitle!=null and blogTitle!=''">
+            AND b.blog_title like CONCAT('%', #{blogTitle}, '%')
+        </if>
+        <if test="email!=null and email!=''">
+            AND bc.email like CONCAT('%', #{email}, '%')
+        </if>
+        <if test="startTime!=null">
+            AND bc.comment_create_time &gt;= #{startTime}
+        </if>
+        <if test="endTime!=null">
+            AND bc.comment_create_time &lt;= #{endTime}
         </if>
         <if test="commentStatus!=null">
-            AND comment_status = #{commentStatus}
+            AND bc.comment_status = #{commentStatus}
+        </if>
+        order by bc.comment_id desc
+        <if test="start!=null and limit!=null">
+            limit #{start},#{limit}
+        </if>
+    </select>
+
+    <select id="getTotalBlogComments" parameterType="Map" resultType="int">
+        select count(*) 
+        from tb_blog_comment bc
+        left join tb_blog b on bc.blog_id = b.blog_id
+        where bc.is_deleted=0
+        <if test="blogId!=null">
+            AND bc.blog_id = #{blogId}
+        </if>
+        <if test="blogTitle!=null and blogTitle!=''">
+            AND b.blog_title like CONCAT('%', #{blogTitle}, '%')
+        </if>
+        <if test="email!=null and email!=''">
+            AND bc.email like CONCAT('%', #{email}, '%')
+        </if>
+        <if test="startTime!=null">
+            AND bc.comment_create_time &gt;= #{startTime}
+        </if>
+        <if test="endTime!=null">
+            AND bc.comment_create_time &lt;= #{endTime}
+        </if>
+        <if test="commentStatus!=null">
+            AND bc.comment_status = #{commentStatus}
         </if>
     </select>
     <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
