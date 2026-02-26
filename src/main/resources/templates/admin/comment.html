@@ -30,6 +30,31 @@
                         <h3 class="card-title">评论管理</h3>
                     </div> <!-- /.card-body -->
                     <div class="card-body">
+                        <div class="row" style="margin-bottom: 15px;">
+                            <div class="col-2">
+                                <input type="text" class="form-control" id="keyword" name="keyword" placeholder="文章关键字">
+                            </div>
+                            <div class="col-2">
+                                <input type="text" class="form-control" id="email" name="email" placeholder="邮箱">
+                            </div>
+                            <div class="col-2">
+                                <input type="date" class="form-control" id="startDate" name="startDate">
+                            </div>
+                            <div class="col-1 text-center" style="padding-top: 7px;">至</div>
+                            <div class="col-2">
+                                <input type="date" class="form-control" id="endDate" name="endDate">
+                            </div>
+                            <div class="col-2">
+                                <select class="form-control" id="commentStatus" name="commentStatus">
+                                    <option value="">全部状态</option>
+                                    <option value="0">待审核</option>
+                                    <option value="1">已审核</option>
+                                </select>
+                            </div>
+                            <div class="col-1">
+                                <button class="btn btn-primary" onclick="search()"><i class="fa fa-search"></i>&nbsp;搜索</button>
+                            </div>
+                        </div>
                         <div class="grid-btn">
                             <button class="btn btn-success" onclick="checkDoneComments()"><i
                                     class="fa fa-check"></i>&nbsp;批量审核

@@ -9,6 +9,8 @@ public class BlogComment {
 
     private Long blogId;
 
+    private String blogTitle;
+
     private String commentator;
 
     private String email;
@@ -45,6 +47,14 @@ public class BlogComment {
 
     public void setBlogId(Long blogId) {
         this.blogId = blogId;
+    }
+
+    public String getBlogTitle() {
+        return blogTitle;
+    }
+
+    public void setBlogTitle(String blogTitle) {
+        this.blogTitle = blogTitle == null ? null : blogTitle.trim();
     }
 
     public String getCommentator() {
