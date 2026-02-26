@@ -4,6 +4,7 @@ $(function () {
         datatype: "json",
         colModel: [
             {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
+            {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 100},
             {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
             {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
             {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
@@ -58,6 +59,51 @@ function reload() {
     var page = $("#jqGrid").jqGrid('getGridParam', 'page');
     $("#jqGrid").jqGrid('setGridParam', {
         page: page
+    }).trigger("reloadGrid");
+}
+
+/**
+ * 搜索评论
+ */
+function searchComments() {
+    var keyword = $("#keyword").val();
+    var email = $("#email").val();
+    var commentStatus = $("#commentStatus").val();
+    var startTime = $("#startTime").val();
+    var endTime = $("#endTime").val();
+
+    $("#jqGrid").jqGrid('setGridParam', {
+        postData: {
+            keyword: keyword,
+            email: email,
+            commentStatus: commentStatus,
+            startTime: startTime,
+            endTime: endTime
+        },
+        page: 1
+    }).trigger("reloadGrid");
+}
+
+/**
+ * 重置筛选条件
+ */
+function resetFilter() {
+    // 重置表单
+    $("#filterForm")[0].reset();
+
+    // 获取当前postData并清除所有筛选参数
+    var postData = $("#jqGrid").jqGrid('getGridParam', 'postData');
+    delete postData.keyword;
+    delete postData.email;
+    delete postData.commentStatus;
+    delete postData.startTime;
+    delete postData.endTime;
+
+    // 重新加载表格，回到第一页
+    $("#jqGrid").jqGrid('setGridParam', {
+        postData: postData,
+        page: 1,
+        url: '/admin/comments/list'
     }).trigger("reloadGrid");
 }
 

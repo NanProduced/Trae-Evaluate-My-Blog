@@ -31,6 +31,8 @@ public class BlogComment {
 
     private Byte isDeleted;
 
+    private String blogTitle;
+
     public Long getCommentId() {
         return commentId;
     }
@@ -127,6 +129,14 @@ public class BlogComment {
         this.isDeleted = isDeleted;
     }
 
+    public String getBlogTitle() {
+        return blogTitle;
+    }
+
+    public void setBlogTitle(String blogTitle) {
+        this.blogTitle = blogTitle == null ? null : blogTitle.trim();
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -145,6 +155,7 @@ public class BlogComment {
         sb.append(", replyCreateTime=").append(replyCreateTime);
         sb.append(", commentStatus=").append(commentStatus);
         sb.append(", isDeleted=").append(isDeleted);
+        sb.append(", blogTitle=").append(blogTitle);
         sb.append("]");
         return sb.toString();
     }
