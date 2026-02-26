@@ -4,6 +4,7 @@ $(function () {
         datatype: "json",
         colModel: [
             {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
+            {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 120},
             {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
             {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
             {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
@@ -51,13 +52,45 @@ $(function () {
 
 });
 
+function getSearchParams() {
+    var params = {};
+    if ($("#keyword").val()) params.keyword = $("#keyword").val();
+    if ($("#email").val()) params.email = $("#email").val();
+    if ($("#startDate").val()) params.startDate = $("#startDate").val();
+    if ($("#endDate").val()) params.endDate = $("#endDate").val() + " 23:59:59";
+    if ($("#commentStatus").val()) params.commentStatus = $("#commentStatus").val();
+    return params;
+}
+
 /**
  * jqGrid重新加载
  */
 function reload() {
     var page = $("#jqGrid").jqGrid('getGridParam', 'page');
-    $("#jqGrid").jqGrid('setGridParam', {
+    var grid = $("#jqGrid");
+    var postData = grid.jqGrid('getGridParam', 'postData');
+    delete postData.keyword;
+    delete postData.email;
+    delete postData.startDate;
+    delete postData.endDate;
+    delete postData.commentStatus;
+    $.extend(postData, getSearchParams());
+    grid.jqGrid('setGridParam', {
         page: page
+    }).trigger("reloadGrid");
+}
+
+function search() {
+    var grid = $("#jqGrid");
+    var postData = grid.jqGrid('getGridParam', 'postData');
+    delete postData.keyword;
+    delete postData.email;
+    delete postData.startDate;
+    delete postData.endDate;
+    delete postData.commentStatus;
+    $.extend(postData, getSearchParams());
+    grid.jqGrid('setGridParam', {
+        page: 1
     }).trigger("reloadGrid");
 }
 
