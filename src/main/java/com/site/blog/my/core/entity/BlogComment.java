@@ -31,6 +31,8 @@ public class BlogComment {
 
     private Byte isDeleted;
 
+    private String blogTitle;
+
     public Long getCommentId() {
         return commentId;
     }
@@ -125,6 +127,14 @@ public class BlogComment {
 
     public void setIsDeleted(Byte isDeleted) {
         this.isDeleted = isDeleted;
+    }
+
+    public String getBlogTitle() {
+        return blogTitle;
+    }
+
+    public void setBlogTitle(String blogTitle) {
+        this.blogTitle = blogTitle == null ? null : blogTitle.trim();
     }
 
     @Override

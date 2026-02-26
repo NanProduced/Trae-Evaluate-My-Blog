@@ -4,6 +4,7 @@ $(function () {
         datatype: "json",
         colModel: [
             {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
+            {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 100},
             {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
             {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
             {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
@@ -32,8 +33,8 @@ $(function () {
             rows: "limit",
             order: "order",
         },
+        postData: getSearchParams(),
         gridComplete: function () {
-            //隐藏grid底部滚动条
             $("#jqGrid").closest(".ui-jqgrid-bdiv").css({"overflow-x": "hidden"});
         }
     });
@@ -51,13 +52,56 @@ $(function () {
 
 });
 
+function clearPostData() {
+    var postData = $("#jqGrid").jqGrid('getGridParam', 'postData');
+    delete postData.keyword;
+    delete postData.email;
+    delete postData.commentStatus;
+    delete postData.startTime;
+    delete postData.endTime;
+}
+
+function getSearchParams() {
+    return {
+        keyword: $('#keyword').val() || '',
+        email: $('#email').val() || '',
+        commentStatus: $('#commentStatus').val() || '',
+        startTime: $('#startTime').val() || '',
+        endTime: $('#endTime').val() || ''
+    };
+}
+
+function search() {
+    clearPostData();
+    var params = getSearchParams();
+    $("#jqGrid").jqGrid('setGridParam', {
+        postData: params,
+        page: 1
+    }).trigger("reloadGrid");
+}
+
+function resetSearch() {
+    $('#keyword').val('');
+    $('#email').val('');
+    $('#commentStatus').val('');
+    $('#startTime').val('');
+    $('#endTime').val('');
+    clearPostData();
+    var params = getSearchParams();
+    $("#jqGrid").jqGrid('setGridParam', {
+        postData: params,
+        page: 1
+    }).trigger("reloadGrid");
+}
+
 /**
  * jqGrid重新加载
  */
 function reload() {
     var page = $("#jqGrid").jqGrid('getGridParam', 'page');
     $("#jqGrid").jqGrid('setGridParam', {
-        page: page
+        page: page,
+        postData: getSearchParams()
     }).trigger("reloadGrid");
 }
 
