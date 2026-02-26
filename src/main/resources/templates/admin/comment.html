@@ -41,6 +41,39 @@
                                     class="fa fa-trash-o"></i>&nbsp;批量删除
                             </button>
                         </div>
+                        <br>
+                        <div class="form-inline">
+                            <div class="form-group" style="margin-right: 10px;">
+                                <label for="keyword" style="margin-right: 5px;">文章关键字:</label>
+                                <input type="text" class="form-control" id="keyword" placeholder="文章标题关键字">
+                            </div>
+                            <div class="form-group" style="margin-right: 10px;">
+                                <label for="email" style="margin-right: 5px;">邮箱:</label>
+                                <input type="text" class="form-control" id="email" placeholder="评论人邮箱">
+                            </div>
+                            <div class="form-group" style="margin-right: 10px;">
+                                <label for="commentStatus" style="margin-right: 5px;">状态:</label>
+                                <select class="form-control" id="commentStatus">
+                                    <option value="">全部</option>
+                                    <option value="0">待审核</option>
+                                    <option value="1">已审核</option>
+                                </select>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="form-inline">
+                            <div class="form-group" style="margin-right: 10px;">
+                                <label for="startTime" style="margin-right: 5px;">开始时间:</label>
+                                <input type="date" class="form-control" id="startTime">
+                            </div>
+                            <div class="form-group" style="margin-right: 10px;">
+                                <label for="endTime" style="margin-right: 5px;">结束时间:</label>
+                                <input type="date" class="form-control" id="endTime">
+                            </div>
+                            <button class="btn btn-primary" onclick="search()"><i class="fa fa-search"></i>&nbsp;查询</button>
+                            <button class="btn btn-default" onclick="resetSearch()"><i class="fa fa-refresh"></i>&nbsp;重置</button>
+                        </div>
+                        <br>
                         <!-- JqGrid必要DOM,用于创建表格展示列表数据 -->
                         <table id="jqGrid" class="table table-bordered"></table>
                         <!-- JqGrid必要DOM,分页信息区域 -->
