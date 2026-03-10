@@ -4,6 +4,7 @@ $(function () {
         datatype: "json",
         colModel: [
             {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
+            {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 150},
             {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
             {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
             {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
@@ -32,6 +33,13 @@ $(function () {
             rows: "limit",
             order: "order",
         },
+        postData: {
+            keyword: function() { return $("#keyword").val(); },
+            email: function() { return $("#email").val(); },
+            commentStatus: function() { return $("#commentStatus").val(); },
+            startTime: function() { return $("#startTime").val(); },
+            endTime: function() { return $("#endTime").val(); }
+        },
         gridComplete: function () {
             //隐藏grid底部滚动条
             $("#jqGrid").closest(".ui-jqgrid-bdiv").css({"overflow-x": "hidden"});
@@ -57,7 +65,51 @@ $(function () {
 function reload() {
     var page = $("#jqGrid").jqGrid('getGridParam', 'page');
     $("#jqGrid").jqGrid('setGridParam', {
-        page: page
+        page: page,
+        postData: {
+            keyword: function() { return $("#keyword").val(); },
+            email: function() { return $("#email").val(); },
+            commentStatus: function() { return $("#commentStatus").val(); },
+            startTime: function() { return $("#startTime").val(); },
+            endTime: function() { return $("#endTime").val(); }
+        }
+    }).trigger("reloadGrid");
+}
+
+/**
+ * 搜索
+ */
+function search() {
+    $("#jqGrid").jqGrid('setGridParam', {
+        page: 1,
+        postData: {
+            keyword: function() { return $("#keyword").val(); },
+            email: function() { return $("#email").val(); },
+            commentStatus: function() { return $("#commentStatus").val(); },
+            startTime: function() { return $("#startTime").val(); },
+            endTime: function() { return $("#endTime").val(); }
+        }
+    }).trigger("reloadGrid");
+}
+
+/**
+ * 重置
+ */
+function reset() {
+    $("#keyword").val('');
+    $("#email").val('');
+    $("#commentStatus").val('');
+    $("#startTime").val('');
+    $("#endTime").val('');
+    $("#jqGrid").jqGrid('setGridParam', {
+        page: 1,
+        postData: {
+            keyword: function() { return $("#keyword").val(); },
+            email: function() { return $("#email").val(); },
+            commentStatus: function() { return $("#commentStatus").val(); },
+            startTime: function() { return $("#startTime").val(); },
+            endTime: function() { return $("#endTime").val(); }
+        }
     }).trigger("reloadGrid");
 }
 

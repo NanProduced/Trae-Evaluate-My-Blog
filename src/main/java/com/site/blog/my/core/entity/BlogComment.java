@@ -31,6 +31,16 @@ public class BlogComment {
 
     private Byte isDeleted;
 
+    private String blogTitle;
+
+    public String getBlogTitle() {
+        return blogTitle;
+    }
+
+    public void setBlogTitle(String blogTitle) {
+        this.blogTitle = blogTitle == null ? null : blogTitle.trim();
+    }
+
     public Long getCommentId() {
         return commentId;
     }
