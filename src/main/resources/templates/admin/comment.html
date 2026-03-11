@@ -30,6 +30,33 @@
                         <h3 class="card-title">评论管理</h3>
                     </div> <!-- /.card-body -->
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <form class="form-inline" id="searchForm">
+                                    <div class="form-group mr-2 mb-2">
+                                        <input type="text" class="form-control" id="keyword" name="keyword" placeholder="文章关键字">
+                                    </div>
+                                    <div class="form-group mr-2 mb-2">
+                                        <input type="text" class="form-control" id="email" name="email" placeholder="邮箱">
+                                    </div>
+                                    <div class="form-group mr-2 mb-2">
+                                        <select class="form-control" id="commentStatus" name="commentStatus">
+                                            <option value="">全部状态</option>
+                                            <option value="0">待审核</option>
+                                            <option value="1">已审核</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group mr-2 mb-2">
+                                        <input type="date" class="form-control" id="startTime" name="startTime" placeholder="开始时间">
+                                    </div>
+                                    <div class="form-group mr-2 mb-2">
+                                        <input type="date" class="form-control" id="endTime" name="endTime" placeholder="结束时间">
+                                    </div>
+                                    <button type="button" class="btn btn-primary mb-2" onclick="search()"><i class="fa fa-search"></i>&nbsp;搜索</button>
+                                    <button type="button" class="btn btn-default mb-2 ml-2" onclick="reset()"><i class="fa fa-refresh"></i>&nbsp;重置</button>
+                                </form>
+                            </div>
+                        </div>
                         <div class="grid-btn">
                             <button class="btn btn-success" onclick="checkDoneComments()"><i
                                     class="fa fa-check"></i>&nbsp;批量审核
