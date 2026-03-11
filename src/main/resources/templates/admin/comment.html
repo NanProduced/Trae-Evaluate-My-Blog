@@ -9,6 +9,13 @@
         vertical-align: text-top;
         padding-top: 2px;
     }
+    .grid-btn .btn {
+        margin-bottom: 8px;
+    }
+    .filter-form .form-control,
+    .filter-form .btn {
+        height: calc(1.5em + 0.75rem + 2px);
+    }
 </style>
 <div class="wrapper">
     <!-- 引入页面头header-fragment -->
@@ -30,16 +37,45 @@
                         <h3 class="card-title">评论管理</h3>
                     </div> <!-- /.card-body -->
                     <div class="card-body">
-                        <div class="grid-btn">
-                            <button class="btn btn-success" onclick="checkDoneComments()"><i
+                        <div class="grid-btn mb-3">
+                            <button class="btn btn-success mr-2 mb-2" onclick="checkDoneComments()"><i
                                     class="fa fa-check"></i>&nbsp;批量审核
                             </button>
-                            <button class="btn btn-info" onclick="reply()"><i
+                            <button class="btn btn-info mr-2 mb-2" onclick="reply()"><i
                                     class="fa fa-reply"></i>&nbsp;回复
                             </button>
-                            <button class="btn btn-danger" onclick="deleteComments()"><i
+                            <button class="btn btn-danger mr-2 mb-2" onclick="deleteComments()"><i
                                     class="fa fa-trash-o"></i>&nbsp;批量删除
                             </button>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-end mb-3">
+                            <div class="mb-2 mr-2" style="min-width: 160px;">
+                                <input type="text" placeholder="文章关键字" id="keyword" class="form-control">
+                            </div>
+                            <div class="mb-2 mr-2" style="min-width: 160px;">
+                                <input type="text" placeholder="邮箱" id="email" class="form-control">
+                            </div>
+                            <div class="mb-2 mr-2" style="min-width: 160px;">
+                                <input type="date" id="startDate" class="form-control">
+                            </div>
+                            <div class="mb-2 mr-2" style="min-width: 160px;">
+                                <input type="date" id="endDate" class="form-control">
+                            </div>
+                            <div class="mb-2 mr-2" style="min-width: 140px;">
+                                <select id="commentStatus" class="form-control">
+                                    <option value="">全部状态</option>
+                                    <option value="0">待审核</option>
+                                    <option value="1">已审核</option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <button class="btn btn-info mr-1" onclick="search()"><i
+                                        class="fa fa-search"></i>&nbsp;搜索
+                                </button>
+                                <button class="btn btn-default" onclick="resetSearch()"><i
+                                        class="fa fa-refresh"></i>&nbsp;重置
+                                </button>
+                            </div>
                         </div>
                         <!-- JqGrid必要DOM,用于创建表格展示列表数据 -->
                         <table id="jqGrid" class="table table-bordered"></table>
