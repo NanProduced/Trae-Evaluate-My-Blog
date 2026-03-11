@@ -14,6 +14,7 @@
         <result column="reply_create_time" jdbcType="TIMESTAMP" property="replyCreateTime"/>
         <result column="comment_status" jdbcType="TINYINT" property="commentStatus"/>
         <result column="is_deleted" jdbcType="TINYINT" property="isDeleted"/>
+        <result column="blog_title" jdbcType="VARCHAR" property="blogTitle"/>
     </resultMap>
     <sql id="Base_Column_List">
     comment_id, blog_id, commentator, email, website_url, comment_body, comment_create_time, 
@@ -21,29 +22,56 @@
   </sql>
     <select id="findBlogCommentList" parameterType="Map" resultMap="BaseResultMap">
         select
-        <include refid="Base_Column_List"/>
-        from tb_blog_comment
-        where is_deleted=0
+        c.comment_id, c.blog_id, c.commentator, c.email, c.website_url, c.comment_body, c.comment_create_time,
+        c.commentator_ip, c.reply_body, c.reply_create_time, c.comment_status, c.is_deleted, b.blog_title
+        from tb_blog_comment c
+        left join tb_blog b on c.blog_id = b.blog_id
+        where c.is_deleted=0
         <if test="blogId!=null">
-            AND blog_id = #{blogId}
+            AND c.blog_id = #{blogId}
         </if>
-        <if test="commentStatus!=null">
-            AND comment_status = #{commentStatus}
+        <if test="keyword!=null and keyword!=''">
+            AND b.blog_title like concat('%', #{keyword}, '%')
         </if>
-        order by comment_id desc
+        <if test="email!=null and email!=''">
+            AND c.email like concat('%', #{email}, '%')
+        </if>
+        <if test="startDate!=null and startDate!=''">
+            AND c.comment_create_time &gt;= #{startDate}
+        </if>
+        <if test="endDate!=null and endDate!=''">
+            AND c.comment_create_time &lt;= #{endDate}
+        </if>
+        <if test="commentStatus!=null and commentStatus!=''">
+            AND c.comment_status = #{commentStatus}
+        </if>
+        order by c.comment_id desc
         <if test="start!=null and limit!=null">
             limit #{start},#{limit}
         </if>
     </select>
 
     <select id="getTotalBlogComments" parameterType="Map" resultType="int">
-        select count(*) from tb_blog_comment
-        where is_deleted=0
+        select count(*) from tb_blog_comment c
+        left join tb_blog b on c.blog_id = b.blog_id
+        where c.is_deleted=0
         <if test="blogId!=null">
-            AND blog_id = #{blogId}
+            AND c.blog_id = #{blogId}
         </if>
-        <if test="commentStatus!=null">
-            AND comment_status = #{commentStatus}
+        <if test="keyword!=null and keyword!=''">
+            AND b.blog_title like concat('%', #{keyword}, '%')
+        </if>
+        <if test="email!=null and email!=''">
+            AND c.email like concat('%', #{email}, '%')
+        </if>
+        <if test="startDate!=null and startDate!=''">
+            AND c.comment_create_time &gt;= #{startDate}
+        </if>
+        <if test="endDate!=null and endDate!=''">
+            AND c.comment_create_time &lt;= #{endDate}
+        </if>
+        <if test="commentStatus!=null and commentStatus!=''">
+            AND c.comment_status = #{commentStatus}
         </if>
     </select>
     <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">

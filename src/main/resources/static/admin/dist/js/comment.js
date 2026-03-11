@@ -4,12 +4,13 @@ $(function () {
         datatype: "json",
         colModel: [
             {label: 'id', name: 'commentId', index: 'commentId', width: 50, key: true, hidden: true},
-            {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 120},
-            {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 60},
-            {label: '评论人名称', name: 'commentator', index: 'commentator', width: 60},
-            {label: '评论人邮箱', name: 'email', index: 'email', width: 90},
-            {label: '状态', name: 'commentStatus', index: 'commentStatus', width: 60, formatter: statusFormatter},
-            {label: '回复内容', name: 'replyBody', index: 'replyBody', width: 120},
+            {label: '文章标题', name: 'blogTitle', index: 'blogTitle', width: 180},
+            {label: '评论内容', name: 'commentBody', index: 'commentBody', width: 200},
+            {label: '评论时间', name: 'commentCreateTime', index: 'commentCreateTime', width: 100},
+            {label: '评论人名称', name: 'commentator', index: 'commentator', width: 80},
+            {label: '评论人邮箱', name: 'email', index: 'email', width: 120},
+            {label: '状态', name: 'commentStatus', index: 'commentStatus', width: 80, formatter: statusFormatter},
+            {label: '回复内容', name: 'replyBody', index: 'replyBody', width: 150},
         ],
         height: 700,
         rowNum: 10,
@@ -18,7 +19,9 @@ $(function () {
         loadtext: '信息读取中...',
         rownumbers: false,
         rownumWidth: 20,
-        autowidth: true,
+        autowidth: false,
+        width: null,
+        shrinkToFit: false,
         multiselect: true,
         pager: "#jqGridPager",
         jsonReader: {
@@ -33,8 +36,8 @@ $(function () {
             order: "order",
         },
         gridComplete: function () {
-            //隐藏grid底部滚动条
-            $("#jqGrid").closest(".ui-jqgrid-bdiv").css({"overflow-x": "hidden"});
+            //显示grid底部滚动条
+            $("#jqGrid").closest(".ui-jqgrid-bdiv").css({"overflow-x": "auto"});
         }
     });
     $(window).resize(function () {
@@ -50,6 +53,61 @@ $(function () {
     }
 
 });
+
+/**
+ * 搜索功能
+ */
+function search() {
+    //文章关键字
+    var keyword = $('#keyword').val();
+    //邮箱
+    var email = $('#email').val();
+    //开始日期
+    var startDate = $('#startDate').val();
+    //结束日期
+    var endDate = $('#endDate').val();
+    //状态
+    var commentStatus = $('#commentStatus').val();
+    
+    //数据封装 - 空字符串不传递给后端
+    var searchData = {};
+    if (keyword && keyword.trim()) searchData.keyword = keyword.trim();
+    if (email && email.trim()) searchData.email = email.trim();
+    if (startDate) searchData.startDate = startDate;
+    if (endDate) searchData.endDate = endDate;
+    // 只有当状态不是空字符串时才传递（即选择了待审核或已审核）
+    if (commentStatus === '0' || commentStatus === '1') {
+        searchData.commentStatus = commentStatus;
+    }
+    
+    //传入查询条件参数
+    $("#jqGrid").jqGrid("setGridParam", {postData: searchData});
+    //点击搜索按钮默认都从第一页开始
+    $("#jqGrid").jqGrid("setGridParam", {page: 1});
+    //提交post并刷新表格
+    $("#jqGrid").jqGrid("setGridParam", {url: '/admin/comments/list'}).trigger("reloadGrid");
+}
+
+/**
+ * 重置搜索
+ */
+function resetSearch() {
+    $('#keyword').val('');
+    $('#email').val('');
+    $('#startDate').val('');
+    $('#endDate').val('');
+    $('#commentStatus').val('');
+    // 获取并清除所有筛选参数
+    var postData = $("#jqGrid").jqGrid("getGridParam", "postData");
+    delete postData.keyword;
+    delete postData.email;
+    delete postData.startDate;
+    delete postData.endDate;
+    delete postData.commentStatus;
+    $("#jqGrid").jqGrid("setGridParam", {postData: postData});
+    $("#jqGrid").jqGrid("setGridParam", {page: 1});
+    $("#jqGrid").jqGrid("setGridParam", {url: '/admin/comments/list'}).trigger("reloadGrid");
+}
 
 /**
  * jqGrid重新加载

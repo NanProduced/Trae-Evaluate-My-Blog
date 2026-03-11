@@ -120,12 +120,27 @@ CREATE TABLE `tb_blog_comment` (
   `reply_create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '回复时间',
   `comment_status` tinyint(4) NOT NULL DEFAULT '0' COMMENT '是否审核通过 0-未审核 1-审核通过',
   `is_deleted` tinyint(4) DEFAULT '0' COMMENT '是否删除 0-未删除 1-已删除',
-  PRIMARY KEY (`comment_id`)
+  PRIMARY KEY (`comment_id`),
+  KEY `idx_blog_id` (`blog_id`),
+  KEY `idx_comment_status` (`comment_status`),
+  KEY `idx_email` (`email`),
+  KEY `idx_create_time` (`comment_create_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 /*Data for the table `tb_blog_comment` */
 
-insert  into `tb_blog_comment`(`comment_id`,`blog_id`,`commentator`,`email`,`website_url`,`comment_body`,`comment_create_time`,`commentator_ip`,`reply_body`,`reply_create_time`,`comment_status`,`is_deleted`) values (26,4,'十三','224683568@qq.com','','第一条评论','2019-05-13 10:12:19','','','2019-05-12 21:13:31',1,0);
+insert  into `tb_blog_comment`(`comment_id`,`blog_id`,`commentator`,`email`,`website_url`,`comment_body`,`comment_create_time`,`commentator_ip`,`reply_body`,`reply_create_time`,`comment_status`,`is_deleted`) values 
+(1,1,'张三','zhangsan@example.com','https://zhangsan.com','写得很好，受益匪浅！','2023-01-15 10:30:00','192.168.1.101','感谢支持！','2023-01-15 11:00:00',1,0),
+(2,1,'李四','lisi@example.com','','学习了，感谢分享','2023-02-20 14:20:00','192.168.1.102','','2023-02-20 14:20:00',0,0),
+(3,2,'王五','wangwu@test.com','https://wangwu.blog','这个系列教程很实用','2023-03-10 09:15:00','192.168.1.103','多谢支持，持续更新中！','2023-03-10 10:00:00',1,0),
+(4,2,'赵六','zhaoliu@gmail.com','','请问有源码吗？','2023-03-15 16:45:00','192.168.1.104','','2023-03-15 16:45:00',0,0),
+(5,3,'孙七','sunqi@qq.com','https://sunqi.cn','SSM整合的讲解很清晰','2023-04-05 11:30:00','192.168.1.105','','2023-04-05 11:30:00',1,0),
+(6,3,'周八','zhouba@163.com','','期待后续更新','2023-04-12 08:00:00','192.168.1.106','','2023-04-12 08:00:00',0,0),
+(7,4,'吴九','wujiu@example.com','https://wujiu.dev','SpringBoot入门必备！','2023-05-01 15:20:00','192.168.1.107','说得对！','2023-05-01 16:00:00',1,0),
+(8,4,'郑十','zhengshi@gmail.com','','收藏了，慢慢看','2023-05-08 10:10:00','192.168.1.108','','2023-05-08 10:10:00',1,0),
+(9,1,'陈十一','chen11@test.com','','博主加油，期待更多文章','2023-06-01 12:00:00','192.168.1.109','','2023-06-01 12:00:00',0,0),
+(10,2,'林十二','lin12@qq.com','https://lin12.com','跟着教程一步步走，成功了！','2023-06-15 17:30:00','192.168.1.110','恭喜！','2023-06-15 18:00:00',1,0),
+(26,4,'十三','224683568@qq.com','','第一条评论','2019-05-13 10:12:19','','','2019-05-12 21:13:31',1,0);
 
 /*Table structure for table `tb_blog_tag` */
 
